@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: rgb(186, 121, 92);
+        }
+		@keyframes PieceHover {
+			from {
+				scale: 100%;
+			}
+			to {
+				scale: 130%;
+			}
+		}
+        .Piece {
+            width: 60px;
+            height: 60px;
+            position: relative;
+			&:hover {
+				scale: 130%;
+			};
+            border: 0px;
+        }
+        .Tile{
+            position: absolute;
+            width: 60px;
+            height: 60px;
+        }
+    </style>
+</head>
+<body>
+    <template id="RowTemplate">
+        <tr>
+
+        </tr>
+    </template>
+    <template id="PieceTemplate">
+        <te>
+            <img class="Tile" src="Tiles/square brown light_1x.png"/> 
+            <button class="Piece" style="background: url(Pieces/b_queen_1x.png); background-size: 100% 100%;"></button>
+        </te>
+    </template>
+    <table id="Board">
+        
+    </table>
+    <script>
+        let Board = document.getElementById("Board")
+        let Pieces = {
+            "":{icon:"",color:false},
+            "wPawn":{icon:"Pieces/w_pawn_1x.png",color:"w"},
+            "wRook":{icon:"Pieces/w_rook_1x.png",color:"w"},
+            "wBishop":{icon:"Pieces/w_bishop_1x.png",color:"w"},
+            "wHorse":{icon:"Pieces/w_knight_1x.png",color:"w"},
+            "wQueen":{icon:"Pieces/w_queen_1x.png",color:"w"},
+            "wTechnoblade":{icon:"Pieces/w_king_1x.png",color:"w"},
+            "bPawn":{icon:"Pieces/b_pawn_1x.png",color:"b"},
+            "bRook":{icon:"Pieces/b_rook_1x.png",color:"b"},
+            "bBishop":{icon:"Pieces/b_bishop_1x.png",color:"b"},
+            "bHorse":{icon:"Pieces/b_knight_1x.png",color:"b"},
+            "bQueen":{icon:"Pieces/b_queen_1x.png",color:"b"},
+            "bTechnoblade":{icon:"Pieces/b_king_1x.png",color:"b"}
+        }
+        let PieceTemplate = document.getElementById("PieceTemplate")
+        let RowTemplate = document.getElementById("RowTemplate")
+        let GBoard = [
+            ["","","","","","","",""],
+            ["","","","","","","",""],
+            ["","","","","","","",""],
+            ["","","","","","","",""],
+            ["","","","","","","",""],
+            ["","","","","","","",""],
+            ["wPawn","wPawn","wPawn","wPawn","wPawn","wPawn","wPawn","wPawn"],
+            ["wRook","wHorse","wBishop","wTechnoblade","wQueen","wBishop","wHorse","wRook"]
+        ]
+        function NodeLastChild(NODE){
+            return NODE.children[NODE.childElementCount-1]
+        }
+        function initBoard(){
+            let initBoardBackgroundToggle = 0
+            let BackgroundTiles = ["Tiles/square brown light_1x.png","Tiles/square brown dark_1x.png"]
+            for(i in GBoard){
+                Board.appendChild(RowTemplate.content.cloneNode(true))
+                for(let j = 0; j < 8; j++){
+                    Board.children[i].appendChild(PieceTemplate.content.cloneNode(true))
+                    NodeLastChild(Board.children[i]).children[0].setAttribute("src",BackgroundTiles[initBoardBackgroundToggle])
+                    initBoardBackgroundToggle = 1-initBoardBackgroundToggle
+                }
+                initBoardBackgroundToggle = 1-initBoardBackgroundToggle
+            }
+        }
+        initBoard()
+        function updateBoard(){
+            for(let i = 0; i < 8; i++){
+                for(let j = 0; j < 8; j++){
+                    console.log("Update "+i+"  ;  "+j)
+                    Board.children[i].children[j].children[1].setAttribute("style","background: url("+Pieces[GBoard[i][j]].icon+"); background-size: 100% 100%;")
+                }
+            }
+        }
+        updateBoard()
+
+    </script>
+</body>
+</html>
